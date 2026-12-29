@@ -160,6 +160,7 @@ const circleSliderSize = useCircleSliderSize();
 		display: flex;
 		height: 100%;
 		gap: $gap-df;
+		width: 100%;
 	}
 
 	&__left-controls {
@@ -167,7 +168,7 @@ const circleSliderSize = useCircleSliderSize();
 	}
 
 	&__right-controls {
-		flex: 0 0 28rem;
+		flex: 1 1 28rem;
 		height: 100%;
 		flex-wrap: wrap;
 		display: grid;
@@ -229,6 +230,9 @@ const circleSliderSize = useCircleSliderSize();
 
 	&__context-menu {
 		@include contextMenu;
+	}
+
+	&--minimal {
 	}
 }
 

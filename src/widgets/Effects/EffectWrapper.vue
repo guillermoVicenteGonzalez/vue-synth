@@ -13,9 +13,9 @@
 		</FilterEffectWidget>
 
 		<FlangerEffectWidget
-			:variant="variant"
 			v-if="effectType == 'FlangerEffect'"
 			v-model="effect as FlangerEffect"
+			:variant="variant"
 		></FlangerEffectWidget>
 
 		<DelayEffectWidget
@@ -32,6 +32,7 @@
 		<ReverbEffectWidget
 			v-if="effectType == 'ReverbEffect'"
 			v-model="effect as ReverbEffect"
+			:variant="'default'"
 		></ReverbEffectWidget>
 
 		<DistortionEffectWidget

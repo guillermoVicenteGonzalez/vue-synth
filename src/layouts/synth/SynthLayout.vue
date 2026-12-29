@@ -29,7 +29,7 @@
 				:active="currentTab === 'Effects'"
 				class="synth-layout__effects"
 			>
-				<slot name="effects" class="effects"> </slot>
+				<slot name="effects"> </slot>
 			</VsTab>
 			<div class="synth-layout__components__actions">
 				<slot name="actions" variant="rounded"></slot>

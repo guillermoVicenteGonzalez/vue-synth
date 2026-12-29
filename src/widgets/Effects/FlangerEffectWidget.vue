@@ -61,7 +61,7 @@
 					<MultiWaveAnalyser :sources="flangerSources"></MultiWaveAnalyser>
 				</div>
 
-				<div class="FlangerEffect__body__sources" v-if="variant != 'minimal'">
+				<div v-if="variant != 'minimal'" class="FlangerEffect__body__sources">
 					<VsChip class="FlangerEffect__body__sources__title"
 						>Visualization</VsChip
 					>
