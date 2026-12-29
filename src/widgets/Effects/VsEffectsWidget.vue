@@ -4,6 +4,7 @@
 			v-for="(_effect, index) in effectsArray"
 			:key="index"
 			v-model="effectsArray[index]"
+			:variant="variant"
 		></EffectWrapper>
 	</div>
 </template>
@@ -12,9 +13,13 @@
 import { AudioEffect } from "@/models/effects/AudioEffect";
 import { EffectChain } from "@/models/LinkedList";
 import { computed } from "vue";
+import type { EffectWrapperVariants } from "./EffectWrapper.vue";
 import EffectWrapper from "./EffectWrapper.vue";
 
 const effects = defineModel<EffectChain>();
+const { variant = "default" } = defineProps<{
+	variant?: EffectWrapperVariants;
+}>();
 const effectsArray = computed<AudioEffect[]>(() => {
 	if (!effects.value) return [];
 	return effects.value.toArray();

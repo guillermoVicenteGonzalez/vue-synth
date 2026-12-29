@@ -61,7 +61,7 @@
 					<MultiWaveAnalyser :sources="flangerSources"></MultiWaveAnalyser>
 				</div>
 
-				<div class="FlangerEffect__body__sources">
+				<div class="FlangerEffect__body__sources" v-if="variant != 'minimal'">
 					<VsChip class="FlangerEffect__body__sources__title"
 						>Visualization</VsChip
 					>
@@ -106,6 +106,13 @@ import useCircleSliderSize from "@/composables/useCircleSliderSize";
 import type { FlangerEffect } from "@/models/effects/FlangerEffect";
 import { ref } from "vue";
 import EffectCard from "./EffectCard.vue";
+import type { EffectWrapperVariants } from "./EffectWrapper.vue";
+
+interface FlangerEffectWidgetProps {
+	variant?: EffectWrapperVariants;
+}
+
+const { variant = "default" } = defineProps<FlangerEffectWidgetProps>();
 
 const flanger = defineModel<FlangerEffect>({ required: true });
 const primaryColor = "#42d392";

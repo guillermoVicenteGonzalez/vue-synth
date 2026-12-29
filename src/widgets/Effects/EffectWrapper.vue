@@ -13,6 +13,7 @@
 		</FilterEffectWidget>
 
 		<FlangerEffectWidget
+			:variant="variant"
 			v-if="effectType == 'FlangerEffect'"
 			v-model="effect as FlangerEffect"
 		></FlangerEffectWidget>
@@ -71,6 +72,13 @@ import FilterEffectWidget from "./FilterEffectWidget.vue";
 import FlangerEffectWidget from "./FlangerEffectWidget.vue";
 import ReverbEffectWidget from "./ReverbEffectWidget.vue";
 import WahEffectWidget from "./WahEffectWidget.vue";
+
+export type EffectWrapperVariants = "default" | "minimal";
+export type EffectWrapperProps = {
+	variant?: EffectWrapperVariants;
+};
+
+const { variant = "default" } = defineProps<EffectWrapperProps>();
 
 const effect = defineModel<AudioEffect>();
 

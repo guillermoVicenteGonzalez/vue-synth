@@ -44,6 +44,7 @@
 <script setup lang="ts">
 import VsTab from "@/components/common/VsTab/VsTab.vue";
 import type { ActionsWidgetVariants } from "@/widgets/ActionsWidget/ActionsWidget.vue";
+import type { EffectWrapperVariants } from "@/widgets/Effects/EffectWrapper.vue";
 import type {
 	LFOWidgetOrientation,
 	LFOWidgetVariants,
@@ -67,7 +68,7 @@ defineSlots<{
 		widgetOrientationVariant: LFOWidgetOrientation;
 	}): void;
 	piano(): void;
-	effects(): void;
+	effects(props: { variant?: EffectWrapperVariants }): void;
 }>();
 
 const dynamicBodyStyle = computed<HtmlHTMLAttributes["style"]>(() => ({
