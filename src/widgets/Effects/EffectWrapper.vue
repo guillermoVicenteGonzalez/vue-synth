@@ -32,7 +32,6 @@
 		<ReverbEffectWidget
 			v-if="effectType == 'ReverbEffect'"
 			v-model="effect as ReverbEffect"
-			:variant="'default'"
 		></ReverbEffectWidget>
 
 		<DistortionEffectWidget
@@ -41,6 +40,7 @@
 		></DistortionEffectWidget>
 
 		<WahEffectWidget
+			:variant="variant"
 			v-if="effectType == 'WahEffect'"
 			v-model="effect as WahEffect"
 		></WahEffectWidget>
