@@ -24,6 +24,7 @@ const DEFAULT_ROOM_SIZE = 0.7;
 const DEFAULT_DAMPENING = 350;
 const DEFAULT_PRE_HIGH_CUT = 0;
 const DEFAULT_PRE_LOW_CUT = 10000;
+
 /**
  * This effect is based on Freeverb designed by Manfred Schroeder.
  */

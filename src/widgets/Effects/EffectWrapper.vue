@@ -21,6 +21,7 @@
 		<DelayEffectWidget
 			v-if="effectType == 'DelayEffect'"
 			v-model="effect as DelayEffect"
+			:variant="variant"
 		>
 		</DelayEffectWidget>
 

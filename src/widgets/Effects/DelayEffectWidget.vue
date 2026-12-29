@@ -1,5 +1,10 @@
 <template>
-	<EffectCard v-model="delayEffect.disabled" title="DELAY" class="DelayEffect">
+	<EffectCard
+		v-model="delayEffect.disabled"
+		title="DELAY"
+		class="DelayEffect"
+		:class="dynamicClass"
+	>
 		<template #body>
 			<div class="DelayEffect__body">
 				<div class="DelayEffect__body__controls">
@@ -66,12 +71,23 @@ import VsChip from "@/components/common/VsChip/VsChip.vue";
 import DelayDisplay from "@/components/waves/DelayDisplay/DelayDisplay.vue";
 import useCircleSliderSize from "@/composables/useCircleSliderSize";
 import DelayEffect from "@/models/effects/DelayEffect";
+import { computed } from "vue";
 import EffectCard from "./EffectCard.vue";
+import type { EffectWrapperVariants } from "./EffectWrapper.vue";
+
+interface DelayEffectWidgetProps {
+	variant?: EffectWrapperVariants;
+}
+const { variant = "default" } = defineProps<DelayEffectWidgetProps>();
 
 const primaryColor = "#42d392";
 
 const delayEffect = defineModel<DelayEffect>({ required: true });
 const circleSliderSize = useCircleSliderSize();
+
+const dynamicClass = computed(() => ({
+	[`DelayEffect--${variant}`]: variant,
+}));
 </script>
 
 <style lang="scss" scoped>
@@ -133,6 +149,19 @@ const circleSliderSize = useCircleSliderSize();
 
 	&__context-menu {
 		@include contextMenu;
+	}
+
+	&--minimal {
+		.DelayEffect {
+			&__body {
+				flex-direction: column;
+
+				&__controls {
+					flex: 1 1 50%;
+					display: flex;
+				}
+			}
+		}
 	}
 }
 </style>
