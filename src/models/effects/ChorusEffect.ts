@@ -142,6 +142,7 @@ export default class ChorusEffect extends AudioEffect {
 		this.delay2 = DEFAULT_DELAY_2;
 		this.feedback = DEFAULT_FEEDBACK;
 		this.feedbackDelay = DEFAULT_FEEDBACK_DELAY;
+		this.mix = DEFAULT_MIX;
 	}
 
 	private addVoice() {

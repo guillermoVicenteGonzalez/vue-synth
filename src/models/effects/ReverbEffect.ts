@@ -66,6 +66,8 @@ export class ReverbEffect extends AudioEffect {
 		this.preHighpassFilter.type = "highpass";
 		this.preLowpassFilter.type = "lowpass";
 
+		this.mix = DEFAULT_MIX;
+
 		this.initializeCombFilters(ctx);
 		this.initializeAllpassFilters(ctx);
 
