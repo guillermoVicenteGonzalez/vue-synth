@@ -28,6 +28,7 @@
 		<ChorusEffectWidget
 			v-if="effectType == 'ChorusEffect'"
 			v-model="effect as ChorusEffect"
+			:variant="variant"
 		></ChorusEffectWidget>
 
 		<ReverbEffectWidget

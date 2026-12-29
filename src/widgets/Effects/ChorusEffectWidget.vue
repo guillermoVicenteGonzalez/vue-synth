@@ -1,5 +1,10 @@
 <template>
-	<EffectCard v-model="chorus.disabled" class="ChorusEffect" title="Chorus">
+	<EffectCard
+		v-model="chorus.disabled"
+		class="ChorusEffect"
+		title="Chorus"
+		:class="dynamicClass"
+	>
 		<template #body>
 			<div class="ChorusEffect__body">
 				<div class="ChorusEffect__controls">
@@ -91,7 +96,7 @@
 					</div>
 
 					<div class="ChorusEffect__control">
-						<VsChip class="ChorusEffect__chip">Feedback delay</VsChip>
+						<VsChip class="ChorusEffect__chip">{{ feedbackDelayText }}</VsChip>
 
 						<CircleSlider
 							v-model="chorus.feedbackDelay"
@@ -173,9 +178,24 @@ import {
 	MIN_MIX,
 	MIN_RATE,
 } from "@/models/effects/ChorusEffect";
+import { computed } from "vue";
 import EffectCard from "./EffectCard.vue";
+import type { EffectWrapperVariants } from "./EffectWrapper.vue";
 
+interface ChorusEffectWidgetProps {
+	variant?: EffectWrapperVariants;
+}
+
+const { variant = "default" } = defineProps<ChorusEffectWidgetProps>();
 const primaryColor = "#42d392";
+
+const dynamicClass = computed(() => ({
+	[`ChorusEffect--${variant}`]: variant,
+}));
+
+const feedbackDelayText = computed(() => {
+	return variant === "minimal" ? "Fbck delay" : "Feedback Delay";
+});
 
 const filterTypes = ["lowpass", "highpass", "allpass", "bandpass"];
 const chorus = defineModel<ChorusEffect>({ required: true });
@@ -254,6 +274,18 @@ $responsive-chip-font-size: 1.4rem;
 
 	&__context-menu {
 		@include contextMenu;
+	}
+
+	&--minimal {
+		.ChorusEffect {
+			&__filter-controls {
+				&__body {
+					flex-direction: column;
+					align-items: center;
+					justify-content: space-evenly;
+				}
+			}
+		}
 	}
 }
 </style>
