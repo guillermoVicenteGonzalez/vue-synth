@@ -91,7 +91,10 @@
 					</div>
 				</div>
 
-				<div class="DistortionEffect__body__visualization">
+				<div
+					v-if="variant != 'minimal'"
+					class="DistortionEffect__body__visualization"
+				>
 					<DistortionPlotter
 						:curve="distortion.distortionCurve"
 					></DistortionPlotter>
@@ -127,7 +130,14 @@ import DistortionEffect, {
 } from "@/models/effects/DistortionEffect";
 import { computed } from "vue";
 import EffectCard from "../EffectCard.vue";
+import type { EffectWrapperVariants } from "../EffectWrapper.vue";
 import DistortionPlotter from "./DistortionPlotter.vue";
+
+interface DistortionEffectWidgetProps {
+	variant?: EffectWrapperVariants;
+}
+
+const { variant = "default" } = defineProps<DistortionEffectWidgetProps>();
 
 const distortion = defineModel<DistortionEffect>({ required: true });
 const nBitsEnabled = computed<boolean>(

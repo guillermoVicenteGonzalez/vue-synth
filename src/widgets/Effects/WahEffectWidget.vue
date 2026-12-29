@@ -1,5 +1,10 @@
 <template>
-	<EffectCard v-model="wah.disabled" title="WAH" class="WahEffect">
+	<EffectCard
+		v-model="wah.disabled"
+		title="WAH"
+		class="WahEffect"
+		:class="dynamicClass"
+	>
 		<template #body>
 			<div class="WahEffect__body">
 				<div class="WahEffect__left">
@@ -60,9 +65,27 @@
 							:max="MAX_WAH_MIX"
 						></CircleSlider>
 					</div>
+
+					<div
+						v-if="variant === 'minimal'"
+						class="WahEffect__selectors WahEffect__control"
+					>
+						<VsChip class="WahEffect__chip">Mix</VsChip>
+
+						<VsSelector
+							v-model="wah.type"
+							class="WahEffect__selector"
+							:items="Object.values(WahTypes)"
+						></VsSelector>
+						<VsSelector
+							v-model="wah.lfoForm"
+							class="WahEffect__selector"
+							:items="Object.values(waveForms)"
+						></VsSelector>
+					</div>
 				</div>
 
-				<div class="WahEffect__right">
+				<div v-if="variant != 'minimal'" class="WahEffect__right">
 					<div class="WahEffect__selectors">
 						<VsSelector
 							v-model="wah.type"
@@ -115,6 +138,7 @@ import WahEffect, {
 	MIN_WAH_SPEED,
 	WahTypes,
 } from "@/models/effects/WahEffect";
+import type { EffectWrapperVariants } from "./EffectWrapper.vue";
 
 import VsSelector from "@/components/common/VsSelector/VsSelector.vue";
 import WaveCanvas from "@/components/waves/WaveCanvas/WaveCanvas.vue";
@@ -122,6 +146,12 @@ import useCircleSliderSize from "@/composables/useCircleSliderSize";
 import { waveForms } from "@/models/wave";
 import { computed } from "vue";
 import EffectCard from "./EffectCard.vue";
+
+interface WahEffectWidgetProps {
+	variant?: EffectWrapperVariants;
+}
+
+const { variant = "default" } = defineProps<WahEffectWidgetProps>();
 
 const lineColor = "#F20BC6";
 
@@ -132,6 +162,10 @@ const isDepthDisabled = computed(
 const isSpeedDisabled = computed(
 	() => wah.value.disabled || wah.value.type == WahTypes.tremolo
 );
+
+const dynamicClass = computed(() => ({
+	[`WahEffect--${variant}`]: variant,
+}));
 
 const circleSliderSize = useCircleSliderSize();
 </script>
@@ -156,7 +190,7 @@ const circleSliderSize = useCircleSliderSize();
 		flex-direction: column;
 		flex-wrap: wrap;
 		height: 100%;
-		flex: 0 0 40rem;
+		flex: 1 0 40rem;
 
 		@include respond(tab-port) {
 			display: grid;
@@ -216,6 +250,21 @@ const circleSliderSize = useCircleSliderSize();
 
 	&__context-menu {
 		@include contextMenu;
+	}
+
+	&--minimal {
+		//hacer clase dinamica etc
+		.WahEffect {
+			&__selectors {
+				display: flex;
+				flex-direction: column;
+				// justify-content: space-around;
+				align-items: center;
+				height: 100%;
+
+				padding-bottom: 1rem;
+			}
+		}
 	}
 }
 </style>

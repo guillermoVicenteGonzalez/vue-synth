@@ -15,17 +15,20 @@
 		<FlangerEffectWidget
 			v-if="effectType == 'FlangerEffect'"
 			v-model="effect as FlangerEffect"
+			:variant="variant"
 		></FlangerEffectWidget>
 
 		<DelayEffectWidget
 			v-if="effectType == 'DelayEffect'"
 			v-model="effect as DelayEffect"
+			:variant="variant"
 		>
 		</DelayEffectWidget>
 
 		<ChorusEffectWidget
 			v-if="effectType == 'ChorusEffect'"
 			v-model="effect as ChorusEffect"
+			:variant="variant"
 		></ChorusEffectWidget>
 
 		<ReverbEffectWidget
@@ -36,11 +39,13 @@
 		<DistortionEffectWidget
 			v-if="effectType == 'DistortionEffect'"
 			v-model="effect as DistortionEffect"
+			:variant="variant"
 		></DistortionEffectWidget>
 
 		<WahEffectWidget
 			v-if="effectType == 'WahEffect'"
 			v-model="effect as WahEffect"
+			:variant="variant"
 		></WahEffectWidget>
 
 		<EqualizerWidget
@@ -71,6 +76,13 @@ import FilterEffectWidget from "./FilterEffectWidget.vue";
 import FlangerEffectWidget from "./FlangerEffectWidget.vue";
 import ReverbEffectWidget from "./ReverbEffectWidget.vue";
 import WahEffectWidget from "./WahEffectWidget.vue";
+
+export type EffectWrapperVariants = "default" | "minimal";
+export type EffectWrapperProps = {
+	variant?: EffectWrapperVariants;
+};
+
+const { variant = "default" } = defineProps<EffectWrapperProps>();
 
 const effect = defineModel<AudioEffect>();
 

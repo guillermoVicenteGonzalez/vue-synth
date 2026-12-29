@@ -29,7 +29,7 @@
 				:active="currentTab === 'Effects'"
 				class="synth-layout__effects"
 			>
-				<slot name="effects" class="effects"> </slot>
+				<slot name="effects"> </slot>
 			</VsTab>
 			<div class="synth-layout__components__actions">
 				<slot name="actions" variant="rounded"></slot>
@@ -56,6 +56,7 @@ import VsTab from "@/components/common/VsTab/VsTab.vue";
 import WaveAnalyser from "@/components/waves/WaveAnalyser/WaveAnalyser.vue";
 import useSynth from "@/composables/useSynth";
 import type { ActionsWidgetVariants } from "@/widgets/ActionsWidget/ActionsWidget.vue";
+import type { EffectWrapperVariants } from "@/widgets/Effects/EffectWrapper.vue";
 import HeaderControlsWidget, {
 	type TabItem,
 } from "@/widgets/HeaderControls/HeaderControlsWidget.vue";
@@ -78,7 +79,7 @@ defineSlots<{
 		widgetVariant: LFOWidgetVariants;
 	}): void;
 	piano(): void;
-	effects(): void;
+	effects(props: { variant?: EffectWrapperVariants }): void;
 	footer(): void;
 	header(): void;
 }>();

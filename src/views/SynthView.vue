@@ -12,10 +12,11 @@
 			></EffectListWidget>
 		</template>
 
-		<template #effects>
+		<template #effects="{ variant }">
 			<VsEffectsWidget
 				v-model="MainAudioCluster.effects"
 				class="effects"
+				:variant="variant"
 			></VsEffectsWidget>
 		</template>
 

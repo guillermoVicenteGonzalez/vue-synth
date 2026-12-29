@@ -481,8 +481,15 @@ function loadLFOPreset(
 		({ disabled, inputIndex, inputType, propertyName, wave }) => {
 			const lfo = new LFO(cluster.context);
 
+			console.log(`input module type ${inputType}`);
+			console.log(`input module index ${inputIndex}`);
+
 			const inputModule: LFOHandler["inputModule"] = (() => {
 				if (inputType == "filter") {
+					if (!filters || !filters[inputIndex]) {
+						console.error("No filter found at LFO load");
+						return null;
+					}
 					if (inputIndex < filters.length) return filters[inputIndex].filter;
 				}
 

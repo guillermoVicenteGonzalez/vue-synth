@@ -1,19 +1,22 @@
 import { LFO } from "../LFO";
 import { AudioEffect } from "./AudioEffect";
 
+export const VOICE_RATE_SPREAD = 0.2;
+
 export const MIN_DELAY = 0.0009;
 export const MAX_DELAY = 0.05;
 
+export const MIN_VOICES = 1;
 export const MAX_VOICES = 16;
 const DEFAULT_VOICES = 6;
 
 export const MIN_RATE = 0.01;
 export const MAX_RATE = 2;
-const DEFAULT_RATE = 0.014;
+const DEFAULT_RATE = 0.25;
 
 export const MIN_AMOUNT = 0.0001;
 export const MAX_AMOUNT = 0.01;
-const DEFAULT_AMOUNT = 0.008;
+const DEFAULT_AMOUNT = 0.002;
 
 export const MIN_GAIN = 0;
 export const MAX_GAIN = 1;
@@ -35,12 +38,64 @@ export const DEFAULT_FEEDBACK_DELAY = 0.25;
 const DEFAULT_DELAY_1 = 0.003;
 const DEFAULT_DELAY_2 = 0.013;
 const DEFAULT_MIX = 50;
+const DEFAULT_FILTER_FREQUENCY = 350;
+const DEFAULT_FILTER_TYPE: BiquadFilterType = "allpass";
+
+class ChorusVoice {
+	private lfo: LFO;
+	private delayNode: DelayNode;
+	private ctx: AudioContext;
+
+	readonly input: AudioNode;
+	readonly output: AudioNode;
+
+	constructor(context: AudioContext, rate: number, amount: number) {
+		this.ctx = context;
+		this.delayNode = context.createDelay();
+		this.lfo = new LFO(context);
+		this.lfo.frequency = rate;
+		this.lfo.amplitude = amount;
+		this.lfo.connect(this.delayNode.delayTime);
+
+		this.input = this.delayNode;
+		this.output = this.delayNode;
+	}
+
+	set rate(rate: number) {
+		this.lfo.frequency = rate;
+	}
+
+	set amount(amount: number) {
+		this.lfo.amplitude = amount;
+	}
+
+	set delay(d: number) {
+		this.delayNode.delayTime.value = d;
+	}
+
+	get delay() {
+		return this.delayNode.delayTime.value;
+	}
+
+	setPhase(phase: number) {
+		const real = new Float32Array([0, Math.sin(phase)]);
+		const imaginary = new Float32Array([0, Math.cos(phase)]);
+
+		this.lfo.oscillator.setPeriodicWave(
+			this.ctx.createPeriodicWave(real, imaginary)
+		);
+	}
+
+	destroy() {
+		this.lfo.disconnectAll();
+		this.lfo.oscillator.stop();
+	}
+}
 
 export default class ChorusEffect extends AudioEffect {
 	declare inputNode: AudioNode;
 	declare exitNode: AudioNode;
-	private voiceNodes: DelayNode[] = [];
-	private lfo: LFO;
+	private voiceNodes: ChorusVoice[] = [];
 	private context: AudioContext;
 	private dryGain: GainNode;
 	private wetGain: GainNode;
@@ -51,11 +106,14 @@ export default class ChorusEffect extends AudioEffect {
 	private _delay1: number = MIN_DELAY;
 	private _delay2: number = MAX_DELAY;
 	private _mix: number = DEFAULT_MIX;
+	private _rate: number = DEFAULT_RATE;
+	private _amount: number = DEFAULT_AMOUNT;
+	private _filterCutoff: number = DEFAULT_FILTER_FREQUENCY;
+	private _filterType: BiquadFilterType = DEFAULT_FILTER_TYPE;
 
 	constructor(ctx: AudioContext) {
 		super();
 		this.context = ctx;
-		this.lfo = new LFO(ctx);
 
 		this.inputNode = ctx.createGain();
 		this.exitNode = ctx.createGain();
@@ -84,18 +142,18 @@ export default class ChorusEffect extends AudioEffect {
 		this.delay2 = DEFAULT_DELAY_2;
 		this.feedback = DEFAULT_FEEDBACK;
 		this.feedbackDelay = DEFAULT_FEEDBACK_DELAY;
+		this.mix = DEFAULT_MIX;
 	}
 
 	private addVoice() {
 		if (this.voiceNodes.length >= MAX_VOICES) return;
 
-		const delay = this.context.createDelay();
+		const voice = new ChorusVoice(this.context, this._rate, this._amount);
 
-		this.inputNode.connect(delay);
-		delay.connect(this.filter);
-		this.lfo.connect(delay.delayTime);
+		this.inputNode.connect(voice.input);
+		voice.output.connect(this.filter);
 
-		this.voiceNodes.push(delay);
+		this.voiceNodes.push(voice);
 
 		this.setupVoicesDelay();
 	}
@@ -103,27 +161,38 @@ export default class ChorusEffect extends AudioEffect {
 	private deleteVoice() {
 		if (this.voiceNodes.length <= 1) return;
 
-		const deletedDelay = this.voiceNodes.pop();
-		if (!deletedDelay) return;
+		const voice = this.voiceNodes.pop();
+		if (!voice) return;
 
-		this.inputNode.disconnect(deletedDelay);
-		deletedDelay.disconnect(this.filter);
-		this.lfo.disconnect(deletedDelay.delayTime);
+		//TODO: Plantear esto distinto
+		this.inputNode.disconnect(voice.input);
+		voice.output.disconnect(this.filter);
+		voice.destroy();
 
 		this.setupVoicesDelay();
 	}
 
+	//TODO: Revisar
 	set voices(v: number) {
-		const voice_diff = v - this.voiceNodes.length;
+		const voicesAmount = Math.max(MIN_VOICES, Math.min(MAX_VOICES, v));
+		const voiceDiff = voicesAmount - this.voiceNodes.length;
 
-		if (voice_diff < 0) {
-			for (let i = 0; i < Math.abs(voice_diff); i++) {
+		if (voiceDiff < 0) {
+			for (let i = 0; i < Math.abs(voiceDiff); i++) {
 				this.deleteVoice();
 			}
 		} else {
-			for (let i = 0; i < Math.abs(voice_diff); i++) {
+			for (let i = 0; i < Math.abs(voiceDiff); i++) {
 				this.addVoice();
 			}
+		}
+
+		if (voiceDiff !== 0) {
+			this.voiceNodes.forEach((voice, index) => {
+				const voicePhase = (2 * Math.PI * index) / this.voices;
+				voice.setPhase(voicePhase);
+			});
+			this.setupVoicesRate();
 		}
 	}
 
@@ -135,19 +204,31 @@ export default class ChorusEffect extends AudioEffect {
 	 * Controls the speed (frequency) of the internal lfo
 	 */
 	set rate(r: number) {
-		if (r > MAX_RATE) {
-			this.lfo.frequency = MAX_RATE;
-		}
-
-		if (r < MIN_RATE) {
-			this.lfo.frequency = MIN_RATE;
-		}
-
-		this.lfo.frequency = r;
+		this._rate = Math.max(MIN_RATE, Math.min(MAX_RATE, r));
+		this.setupVoicesRate();
 	}
 
 	get rate(): number {
-		return this.lfo.frequency;
+		return this._rate;
+	}
+
+	private setupVoicesRate() {
+		if (this.voices === 1) {
+			this.voiceNodes[0].rate = this._rate;
+			return;
+		}
+
+		const spread = Math.min(
+			this._rate * VOICE_RATE_SPREAD,
+			MAX_RATE - MIN_RATE
+		);
+		const lowestRate = Math.max(
+			MIN_RATE,
+			Math.min(this._rate - spread / 2, MAX_RATE - spread)
+		);
+		this.voiceNodes.forEach((voice, index) => {
+			voice.rate = lowestRate + (spread * index) / (this.voices - 1);
+		});
 	}
 
 	/**
@@ -155,11 +236,14 @@ export default class ChorusEffect extends AudioEffect {
 	 * For now just the time modulation e.g the amplitude of the LFO
 	 */
 	set amount(a: number) {
-		this.lfo.amplitude = a;
+		this._amount = Math.max(MIN_AMOUNT, Math.min(MAX_AMOUNT, a));
+		this.voiceNodes.forEach(voice => {
+			voice.amount = this._amount;
+		});
 	}
 
 	get amount(): number {
-		return this.lfo.amplitude;
+		return this._amount;
 	}
 
 	set delay1(d: number) {
@@ -211,15 +295,7 @@ export default class ChorusEffect extends AudioEffect {
 	}
 
 	set mix(m: number) {
-		if (m > MAX_MIX) {
-			this.mix = MAX_GAIN;
-		}
-
-		if (m < MIN_MIX) {
-			this.mix = MIN_GAIN;
-		}
-
-		this._mix = m;
+		this._mix = Math.max(MIN_MIX, Math.min(MAX_MIX, m));
 		this.wetGain.gain.value = this._mix / 100;
 		this.dryGain.gain.value = (MAX_MIX - this._mix) / 100;
 	}
@@ -230,38 +306,35 @@ export default class ChorusEffect extends AudioEffect {
 
 	set filterType(t: BiquadFilterType) {
 		this.filter.type = t;
+		this._filterType = t;
 	}
 
 	get filterType(): BiquadFilterType {
-		return this.filter.type;
+		return this._filterType;
 	}
 
 	set filterCuttof(c: number) {
 		this.filter.frequency.value = c;
+		this._filterCutoff = c;
 	}
 
 	get filterCuttof(): number {
-		return this.filter.frequency.value;
+		return this._filterCutoff;
 	}
 
 	private setupVoicesDelay() {
 		const delayIncrement = (this.delay2 - this.delay1) / this.voices;
 
-		this.voiceNodes.forEach((d: DelayNode, index: number) => {
-			d.delayTime.value = this.delay1 + delayIncrement * index;
+		this.voiceNodes.forEach((voice, index: number) => {
+			voice.delay = this.delay1 + delayIncrement * index;
 		});
 	}
 
 	set feedback(f: number) {
-		if (f < MIN_FEEDBACK) {
-			this.feedback = MIN_FEEDBACK;
-		}
-
-		if (f > MAX_FEEDBACK) {
-			this.feedback = MAX_FEEDBACK;
-		}
-
-		this.feedbackGain.gain.value = f;
+		this.feedbackGain.gain.value = Math.max(
+			MIN_FEEDBACK,
+			Math.min(MAX_FEEDBACK, f)
+		);
 	}
 
 	get feedback(): number {
@@ -269,7 +342,10 @@ export default class ChorusEffect extends AudioEffect {
 	}
 
 	set feedbackDelay(d: number) {
-		this.feedbackDelayNode.delayTime.value = d;
+		this.feedbackDelayNode.delayTime.value = Math.max(
+			MIN_FEEDBACK_DELAY,
+			Math.min(MAX_FEEDBACK_DELAY, d)
+		);
 	}
 
 	get feedbackDelay(): number {
@@ -303,7 +379,10 @@ export default class ChorusEffect extends AudioEffect {
 		this.amount = DEFAULT_AMOUNT;
 		this.delay1 = DEFAULT_DELAY_1;
 		this.delay2 = DEFAULT_DELAY_2;
+		this.mix = DEFAULT_MIX;
 		this.feedback = DEFAULT_FEEDBACK;
 		this.feedbackDelay = DEFAULT_FEEDBACK_DELAY;
+		this.filterType = DEFAULT_FILTER_TYPE;
+		this.filterCuttof = DEFAULT_FILTER_FREQUENCY;
 	}
 }

@@ -89,7 +89,8 @@ function clearSelection() {
 	&__select {
 		flex-basis: 100%;
 		border: none;
-		flex-shrink: 1;
+		// flex-shrink: 1;
+		flex: 1 1 auto;
 		width: 100%;
 	}
 
