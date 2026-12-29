@@ -218,16 +218,24 @@ const model = defineModel<AudioEnvelope>({
 		&__label {
 			font-size: 1.6rem;
 			// flex-grow: 1;
-			flex-basis: 20%;
+			// flex-basis: 20%;
+			flex-basis: 9rem;
 			flex-grow: 1;
 			flex-shrink: 1;
+
+			// width: 10rem;
 		}
 
 		&__slider {
 			// max-width: 30rem;
-			flex-basis: 30%;
+			flex-basis: 40%;
 			flex-grow: 1;
 			flex-shrink: 1;
+
+			@include respond(tab-land) {
+				order: 3;
+				margin-top: $gap-bg;
+			}
 		}
 
 		&__input {
@@ -236,7 +244,7 @@ const model = defineModel<AudioEnvelope>({
 			flex-shrink: 1;
 
 			@include respond(tab-land) {
-				margin-top: $gap-df;
+				// margin-top: $gap-df;
 			}
 
 			@media (max-height: 25em) {
