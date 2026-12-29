@@ -92,8 +92,8 @@
 				</div>
 
 				<div
-					class="DistortionEffect__body__visualization"
 					v-if="variant != 'minimal'"
+					class="DistortionEffect__body__visualization"
 				>
 					<DistortionPlotter
 						:curve="distortion.distortionCurve"
