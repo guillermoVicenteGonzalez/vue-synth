@@ -67,8 +67,8 @@
 					</div>
 
 					<div
-						class="WahEffect__selectors WahEffect__control"
 						v-if="variant === 'minimal'"
+						class="WahEffect__selectors WahEffect__control"
 					>
 						<VsChip class="WahEffect__chip">Mix</VsChip>
 
@@ -85,7 +85,7 @@
 					</div>
 				</div>
 
-				<div class="WahEffect__right" v-if="variant != 'minimal'">
+				<div v-if="variant != 'minimal'" class="WahEffect__right">
 					<div class="WahEffect__selectors">
 						<VsSelector
 							v-model="wah.type"

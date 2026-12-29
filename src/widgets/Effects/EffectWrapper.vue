@@ -37,12 +37,13 @@
 		<DistortionEffectWidget
 			v-if="effectType == 'DistortionEffect'"
 			v-model="effect as DistortionEffect"
+			:variant="variant"
 		></DistortionEffectWidget>
 
 		<WahEffectWidget
-			:variant="variant"
 			v-if="effectType == 'WahEffect'"
 			v-model="effect as WahEffect"
+			:variant="variant"
 		></WahEffectWidget>
 
 		<EqualizerWidget
