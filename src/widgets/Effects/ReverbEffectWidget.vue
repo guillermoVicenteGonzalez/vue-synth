@@ -168,7 +168,9 @@ const circleSliderSize = useCircleSliderSize();
 	}
 
 	&__right-controls {
-		flex: 1 1 28rem;
+		// flex: 1 1 28rem;
+		flex: 1 1 40rem;
+
 		height: 100%;
 		flex-wrap: wrap;
 		display: grid;
@@ -230,9 +232,6 @@ const circleSliderSize = useCircleSliderSize();
 
 	&__context-menu {
 		@include contextMenu;
-	}
-
-	&--minimal {
 	}
 }
 
