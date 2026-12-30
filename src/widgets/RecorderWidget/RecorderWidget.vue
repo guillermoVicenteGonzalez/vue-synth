@@ -1,6 +1,7 @@
 <template>
 	<div class="RecorderWidget">
 		<VsTab
+			class="RecorderWidget__tab-container"
 			v-for="(recorder, index) in recorderCluster.slots"
 			:key="index"
 			:active="index == activeRecorderIndex"
@@ -128,6 +129,10 @@ $tab-height: 1.3rem;
 	height: 100%;
 
 	align-items: center;
+
+	&__tab-container {
+		overflow: visible;
+	}
 
 	&__tab-selector {
 		margin-left: $gap-df;
