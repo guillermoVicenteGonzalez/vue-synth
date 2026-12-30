@@ -1,0 +1,213 @@
+{
+  "name": "SAMPLE",
+  "envelope": {
+    "attack": 0.01,
+    "decay": 0.4,
+    "sustain": 0.5,
+    "release": 0.39
+  },
+  "modules": [
+    {
+      "name": "main voice",
+      "wave": {
+        "amplitude": 10,
+        "frequency": 440,
+        "phase": 0,
+        "form": "sawtooth"
+      },
+      "disabled": false,
+      "detune": 0,
+      "voices": 1
+    },
+    {
+      "name": "high voice",
+      "wave": {
+        "amplitude": 6,
+        "frequency": 880,
+        "phase": 0,
+        "form": "sawtooth"
+      },
+      "disabled": false,
+      "detune": 0,
+      "voices": 1
+    },
+    {
+      "name": "bass",
+      "wave": {
+        "amplitude": 10,
+        "frequency": 220,
+        "phase": 0,
+        "form": "sine"
+      },
+      "disabled": false,
+      "detune": 0,
+      "voices": 1
+    },
+    {
+      "name": "superbaSS",
+      "wave": {
+        "amplitude": 6,
+        "frequency": 110,
+        "phase": 0,
+        "form": "sine"
+      },
+      "disabled": false,
+      "detune": 0,
+      "voices": 1
+    },
+    {
+      "name": "SQUARE",
+      "wave": {
+        "amplitude": 7,
+        "frequency": 440,
+        "phase": 0,
+        "form": "square"
+      },
+      "disabled": false,
+      "detune": 0,
+      "voices": 1
+    }
+  ],
+  "filters": [
+    {
+      "frequency": 2254,
+      "type": "lowpass",
+      "moduleIndex": 1,
+      "disabled": false
+    },
+    {
+      "frequency": 2855,
+      "type": "lowpass",
+      "moduleIndex": 2,
+      "disabled": false
+    }
+  ],
+  "lfos": [
+    {
+      "wave": {
+        "amplitude": 0.13,
+        "frequency": 10,
+        "phase": 0,
+        "form": "sine"
+      },
+      "disabled": false,
+      "inputType": "general",
+      "inputIndex": -1,
+      "propertyName": "global gain"
+    },
+    {
+      "wave": {
+        "amplitude": 1,
+        "frequency": 1,
+        "phase": 0,
+        "form": "sine"
+      },
+      "disabled": false,
+      "inputType": null,
+      "inputIndex": -1,
+      "propertyName": null
+    },
+    {
+      "wave": {
+        "amplitude": 1,
+        "frequency": 1,
+        "phase": 0,
+        "form": "sine"
+      },
+      "disabled": false,
+      "inputType": null,
+      "inputIndex": -1,
+      "propertyName": null
+    },
+    {
+      "wave": {
+        "amplitude": 1,
+        "frequency": 1,
+        "phase": 0,
+        "form": "sine"
+      },
+      "disabled": false,
+      "inputType": null,
+      "inputIndex": -1,
+      "propertyName": null
+    }
+  ],
+  "effects": {
+    "chorus": {
+      "amount": 0.002,
+      "rate": 0.25,
+      "delay1": 0.003,
+      "delay2": 0.013,
+      "filterCuttof": 350,
+      "filterType": "allpass",
+      "mix": 50,
+      "disabled": true,
+      "voices": 6,
+      "feedback": 0.05000000074505806,
+      "feedbackDelay": 0.25
+    },
+    "compression": {
+      "attack": 0.003000000026077032,
+      "threshold": -24,
+      "disabled": false,
+      "knee": 30,
+      "ratio": 12
+    },
+    "delay": {
+      "disabled": true,
+      "feedback": 0.4000000059604645,
+      "gain": 1,
+      "rate": 0.30000001192092896
+    },
+    "distortion": {
+      "cuttoff": 350,
+      "disabled": true,
+      "distortionType": "Hard Clip",
+      "drive": 1,
+      "filterPosition": "None",
+      "filterType": "highpass",
+      "mix": 50,
+      "nBits": 8,
+      "threshold": 0.1
+    },
+    "equalizer": {
+      "disabled": true,
+      "lowGain": 0,
+      "midGain": 0,
+      "midLowGain": 0,
+      "midHighGain": 0,
+      "highGain": 0
+    },
+    "filter": {
+      "disabled": true,
+      "frequency": 350,
+      "type": "lowpass"
+    },
+    "flanger": {
+      "delay": 0.004999999888241291,
+      "depth": 0.002,
+      "feedback": 0.5,
+      "speed": 0.25,
+      "disabled": true
+    },
+    "reverb": {
+      "dampening": 350,
+      "disabled": true,
+      "preDelay": 0,
+      "preHighCut": 0,
+      "preLowCut": 10000,
+      "mix": 50,
+      "roomSize": 0.699999988079071
+    },
+    "wah": {
+      "type": "auto wah",
+      "cutoff": 2000,
+      "disabled": true,
+      "speed": 1,
+      "delay": 0,
+      "depth": 2500,
+      "lfoForm": "sine",
+      "mix": 50
+    }
+  }
+}
