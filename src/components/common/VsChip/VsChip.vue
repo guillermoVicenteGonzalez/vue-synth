@@ -19,4 +19,10 @@ $default-text-color: $text-color;
 
 	text-align: center;
 }
+
+:where(.VsChip) {
+	* {
+		margin: 0;
+	}
+}
 </style>

@@ -1,9 +1,9 @@
 <template>
 	<div class="RecorderWidget">
 		<VsTab
-			class="RecorderWidget__tab-container"
 			v-for="(recorder, index) in recorderCluster.slots"
 			:key="index"
+			class="RecorderWidget__tab-container"
 			:active="index == activeRecorderIndex"
 		>
 			<RecorderSlot ref="recorderSlots" :source="source" :recorder="recorder">
