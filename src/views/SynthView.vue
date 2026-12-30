@@ -157,18 +157,18 @@ onMounted(async () => {
 	//TODO: Delete. Just testing
 	try {
 		const response = await fetch(
-			`${import.meta.env.BASE_URL}presets/SAMPLE.json`
+			`${import.meta.env.BASE_URL}presets/default.json`
 		);
 		if (!response.ok) {
 			throw new Error(`Failed to fetch startup preset: ${response.status}`);
 		}
 
-		const file = new File([await response.blob()], "SAMPLE.json", {
+		const file = new File([await response.blob()], "default.json", {
 			type: "application/json",
 		});
 
 		await uploadPreset(file);
-		loadPreset("SAMPLE");
+		loadPreset("default");
 	} catch (error) {
 		console.error("Failed to load startup preset:", error);
 	}

@@ -848,7 +848,11 @@ function generateEffectsPreset({
 	};
 }
 
-function loadEffectsPreset(preset: SynthEffectsPreset, cluster: AudioCluster) {
+//TODO: Revisar
+function loadEffectsPreset(
+	preset: SynthEffectsPreset,
+	cluster: AudioCluster
+): SynthEffects {
 	const compression = loadCompressionPreset(
 		preset.compression,
 		cluster.context
@@ -871,6 +875,18 @@ function loadEffectsPreset(preset: SynthEffectsPreset, cluster: AudioCluster) {
 	cluster.effects.append(filter);
 	cluster.effects.append(equalizer);
 	cluster.effects.append(compression);
+
+	return {
+		chorus,
+		compression,
+		delay,
+		distortion,
+		equalizer,
+		filter,
+		flanger,
+		reverb,
+		wah,
+	};
 }
 
 /******************************************************************
@@ -946,13 +962,15 @@ function loadSynthPreset(name: string, ctx: AudioContext, output: AudioNode) {
 	const { modules, envelope, filters, lfos, effects }: SynthPreset = preset;
 	const cluster = loadClusterPreset(modules, ctx, output);
 	const filterHandlers = loadFiltersPreset(filters, cluster);
-	loadEffectsPreset(effects, cluster);
+	const loadedEffects = loadEffectsPreset(effects, cluster);
 
+	//TODO: Revisar. Necesito pasar los effects?
 	return {
 		cluster,
 		envelope: loadEnvelopePreset(envelope),
 		filters: filterHandlers,
 		lfos: loadLFOPreset(lfos, cluster, filterHandlers),
+		effects: loadedEffects,
 	};
 }
 
@@ -1031,7 +1049,7 @@ export default function usePresets() {
 	}
 
 	function loadPreset(name: string) {
-		const { cluster, lfos, envelope, filters } = useSynth();
+		const { cluster, lfos, envelope, filters, effects } = useSynth();
 
 		const preset = loadSynthPreset(
 			name,
@@ -1049,6 +1067,7 @@ export default function usePresets() {
 		envelope.value = preset.envelope;
 		filters.value = preset.filters;
 		lfos.value = preset.lfos;
+		effects.value = preset.effects;
 	}
 
 	function deletePreset(name: string) {

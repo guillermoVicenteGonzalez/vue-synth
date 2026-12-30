@@ -1,5 +1,5 @@
 {
-  "name": "SAMPLE",
+  "name": "default",
   "envelope": {
     "attack": 0.01,
     "decay": 0.4,
@@ -134,14 +134,14 @@
   ],
   "effects": {
     "chorus": {
-      "amount": 0.002,
-      "rate": 0.25,
+      "amount": 0.003,
+      "rate": 0.505,
       "delay1": 0.003,
       "delay2": 0.013,
       "filterCuttof": 350,
       "filterType": "allpass",
       "mix": 50,
-      "disabled": true,
+      "disabled": false,
       "voices": 6,
       "feedback": 0.05000000074505806,
       "feedbackDelay": 0.25
