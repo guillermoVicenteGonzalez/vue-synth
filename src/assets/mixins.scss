@@ -64,9 +64,14 @@
 	ul {
 		list-style: none;
 
+		span,
+		p,
 		li {
 			font-size: 1.6rem;
 			padding: 0.5rem 2rem;
+		}
+
+		li {
 			&:hover {
 				cursor: pointer;
 				background-color: $primary-color;
