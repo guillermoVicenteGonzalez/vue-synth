@@ -11,8 +11,6 @@
 			></WaveAnalyser>
 		</div>
 
-		<!-- <div class="mobile-header__title">VSYNTH</div> -->
-
 		<div class="mobile-header__tabs">
 			<VsButton
 				variant="round"

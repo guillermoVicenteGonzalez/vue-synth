@@ -1,22 +1,22 @@
 <template>
-	<header class="vsynth-header">
-		<div class="vsynth-header__left">
-			<h2 class="vsynth-header__title">VSYNTH</h2>
-			<div class="vsynth-header__controls">
+	<header class="synthero-header">
+		<div class="synthero-header__left">
+			<h2 class="synthero-header__title">Synthero</h2>
+			<div class="synthero-header__controls">
 				<slot name="controls"></slot>
 			</div>
-			<div class="vsynth-header__actions">
+			<div class="synthero-header__actions">
 				<metronome-widget></metronome-widget>
 				<settings-button></settings-button>
 
-				<div class="vsynth-header__midi">
+				<div class="synthero-header__midi">
 					<vs-tooltip text="MIDI" orientation="right">
 						<midi-selector></midi-selector>
 					</vs-tooltip>
 				</div>
 			</div>
 		</div>
-		<div class="vsynth-header__visualizer">
+		<div class="synthero-header__visualizer">
 			<slot name="visualizer"></slot>
 		</div>
 	</header>
@@ -37,7 +37,7 @@ import SettingsButton from "../Settings/SettingsButton.vue";
 $min-title-width: 30rem;
 $base-controls-width: 40rem;
 
-.vsynth-header {
+.synthero-header {
 	background-color: $tertiary-color;
 	width: 100%;
 	height: 100%;

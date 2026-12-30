@@ -1,6 +1,6 @@
-# VSynth
+# Synthero
 
-Vsynth (temporary name) is a web digital audio synthesizer that runs using the web audio api.
+Synthero (temporary name) is a web digital audio synthesizer that runs using the web audio api.
 
 It is still in alpha version (although really close to the initial beta release). However, it is already functional an supports the following features
 

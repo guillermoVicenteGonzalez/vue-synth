@@ -1,9 +1,9 @@
 import { computed } from "vue";
 import { useMonitorSize } from "./useMonitorSize";
 
-const { browserWidth } = useMonitorSize();
-
 export default function useCircleSliderSize() {
+	const { browserWidth } = useMonitorSize();
+
 	return computed(() => {
 		if (browserWidth.value < 500) {
 			return 55;
