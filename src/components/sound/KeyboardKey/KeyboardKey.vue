@@ -172,18 +172,20 @@ $key-color: #fff;
 	}
 
 	@include respond(tab-port) {
-		--key-width: 7rem;
+		--key-width: 8rem;
 
 		&--black {
-			width: calc(var(--key-width) / 2.5);
+			width: calc(var(--key-width) / 2);
+			margin: 0 -15px 0 -15px;
 		}
 	}
 
 	@include respond(phone) {
-		--key-width: 5rem;
+		--key-width: 6.5rem;
 
 		&--black {
 			width: calc(var(--key-width) / 2.5);
+			margin: 0 -10px 0 -10px;
 		}
 	}
 }
