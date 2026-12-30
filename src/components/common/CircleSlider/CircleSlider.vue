@@ -9,10 +9,10 @@
 			<div
 				ref="knob"
 				class="circle-slider__knob"
-				@click="handleClick"
+				@click.left="handleClick"
 				@mouseleave="isRotating = false"
 				@mousemove="e => handleProgress(e, min, max)"
-				@mousedown="isRotating = true"
+				@mousedown.left="isRotating = true"
 				@mouseup="isRotating = false"
 			>
 				<span class="circle-slider__text">{{
@@ -64,8 +64,15 @@
 			</div>
 
 			<ul v-else class="circle-slider__context-menu__items">
+				<template v-if="label">
+					<p class="circle-slider__context-menu__title">{{ label }}</p>
+					<VsSeparator
+						class="circle-slider__context-menu__separator"
+					></VsSeparator>
+				</template>
+
 				<li @click="setNewValue">Set value</li>
-				<li @click="resetDefault">Reset defaul</li>
+				<li @click="resetDefault">Reset default</li>
 				<li @click="copyValue">Copy value</li>
 			</ul>
 		</ContextMenu>
@@ -76,6 +83,7 @@
 import { computed, ref, useTemplateRef, watch, watchEffect } from "vue";
 import ContextMenu from "../ContextMenu/ContextMenu.vue";
 import VsNinput from "../VsNinput/VsNinput.vue";
+import VsSeparator from "../VsSeparator/VsSeparator.vue";
 
 type circleSliderVariants = "default" | "elevated";
 
@@ -90,6 +98,7 @@ interface CircleSliderProps {
 	variant?: circleSliderVariants;
 	defaultValue?: number;
 	step?: number;
+	label?: string;
 }
 
 const {
@@ -103,6 +112,7 @@ const {
 	defaultValue = 0,
 	variant,
 	step = 0,
+	label,
 } = defineProps<CircleSliderProps>();
 
 const progress = defineModel<number>({
@@ -357,6 +367,16 @@ function toFixedFromStep(n: number): number {
 				min-height: 3rem;
 				padding: 0rem 1rem;
 			}
+		}
+
+		&__title {
+			text-align: center;
+		}
+
+		&__separator {
+			background-color: white;
+			height: 0.1px;
+			width: 100%;
 		}
 
 		@include contextMenu();

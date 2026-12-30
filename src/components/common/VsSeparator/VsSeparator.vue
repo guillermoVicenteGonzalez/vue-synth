@@ -19,6 +19,7 @@ const VsSeparatorDynamicStyles = computed(() => ({
 </script>
 
 <style scoped lang="scss">
+$min-separator-size: 0.1rem;
 $separator-size: 0.3rem;
 
 .VsSeparator {
@@ -28,13 +29,13 @@ $separator-size: 0.3rem;
 
 	&--horizontal {
 		width: 100%;
-		min-height: $separator-size;
+		min-height: $min-separator-size;
 		height: $separator-size;
 	}
 
 	&--vertical {
 		width: $separator-size;
-		min-width: $separator-size;
+		min-width: $min-separator-size;
 		height: 100%;
 	}
 }

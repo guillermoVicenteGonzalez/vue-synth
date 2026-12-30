@@ -44,6 +44,7 @@
 				<VsTooltip text="Amplitude" orientation="right">
 					<CircleSlider
 						v-model="audioModule.wave.amplitude"
+						label="amplitude"
 						:size="circleSliderSize"
 						class="ModuleCard__circle-slider"
 						:default-value="WAVE_DEFAULT_AMPLITUDE"
@@ -68,6 +69,7 @@
 				<VsTooltip text="frequency" orientation="right">
 					<CircleSlider
 						v-model="audioModule.wave.frequency"
+						label="frequency"
 						:size="circleSliderSize"
 						class="ModuleCard__circle-slider"
 						:default-value="WAVE_DEFAULT_FREQUENCY"
@@ -129,6 +131,7 @@
 				<VsTooltip text="voices" orientation="left">
 					<CircleSlider
 						v-model="audioModule.voices"
+						label="voices"
 						:size="circleSliderSize"
 						class="ModuleCard__circle-slider"
 						:default-value="10"
@@ -150,9 +153,10 @@
 					@change="onWaveChangeCB"
 				></VsSlider>
 
-				<VsTooltip text="voices" orientation="left">
+				<VsTooltip text="voices detune" orientation="left">
 					<CircleSlider
 						v-model="audioModule.voicesDetune"
+						label="voices detune"
 						:size="circleSliderSize"
 						class="ModuleCard__circle-slider"
 						:default-value="20"
