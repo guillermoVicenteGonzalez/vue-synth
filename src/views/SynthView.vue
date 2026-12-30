@@ -62,6 +62,7 @@
 
 <script setup lang="ts">
 import { useMonitorSize } from "@/composables/useMonitorSize";
+import usePresets from "@/composables/usePresets";
 import useSynth from "@/composables/useSynth";
 import MobileSynthLayout from "@/layouts/synth/MobileSynthLayout.vue";
 import PortraitSynthLayout from "@/layouts/synth/PortraitSynthLayout.vue";
@@ -81,6 +82,7 @@ import LfoWidgetListWidget from "@/widgets/LfoWidgetList/LfoWidgetListWidget.vue
 import ModuleCardListWidget from "@/widgets/ModuleCardList/ModuleCardListWidget.vue";
 import { computed, onMounted, provide, ref, watchEffect } from "vue";
 
+const { uploadPreset, loadPreset } = usePresets();
 const { browserHeight, browserWidth } = useMonitorSize();
 
 const transposeAmount = ref<number>(0);
@@ -148,9 +150,28 @@ function deleteAll() {
 	MainAudioCluster.value.modules = [];
 }
 
-onMounted(() => {
+onMounted(async () => {
 	createNewModule();
 	createFilter();
+
+	//TODO: Delete. Just testing
+	try {
+		const response = await fetch(
+			`${import.meta.env.BASE_URL}presets/SAMPLE.json`
+		);
+		if (!response.ok) {
+			throw new Error(`Failed to fetch startup preset: ${response.status}`);
+		}
+
+		const file = new File([await response.blob()], "SAMPLE.json", {
+			type: "application/json",
+		});
+
+		await uploadPreset(file);
+		loadPreset("SAMPLE");
+	} catch (error) {
+		console.error("Failed to load startup preset:", error);
+	}
 });
 </script>
 

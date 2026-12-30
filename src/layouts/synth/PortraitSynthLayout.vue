@@ -36,7 +36,7 @@
 			</VsTab>
 		</div>
 
-		<div class="portrait-layout__actions">
+		<div v-if="activeTab != 'effects'" class="portrait-layout__actions">
 			<slot name="actions" variant="block"></slot>
 		</div>
 	</div>
