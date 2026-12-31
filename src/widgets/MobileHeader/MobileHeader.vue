@@ -54,6 +54,7 @@
 		<div class="mobile-header__actions">
 			<metronome-widget></metronome-widget>
 			<settings-button :dropdown-mode="'centered'"></settings-button>
+			<help-widget></help-widget>
 
 			<div class="vsynth-header__midi">
 				<VsTooltip>
@@ -69,6 +70,7 @@ import VsButton from "@/components/common/VsButton/VsButton.vue";
 import MidiSelector from "@/components/MIDI/MidiSelector.vue";
 import VsTooltip from "@/components/VsTooltip/VsTooltip.vue";
 import WaveAnalyser from "@/components/waves/WaveAnalyser/WaveAnalyser.vue";
+import HelpWidget from "@/widgets/Help/HelpWidget.vue";
 import {
 	Activity,
 	AudioLines,
@@ -98,12 +100,12 @@ $min-title-width: 25rem;
 $max-title-width: 50%;
 
 $min-actions-size: 5rem;
-$max-actions-size: 30%;
+$max-actions-size: 40%;
 
 $min-tabs-size: 5rem;
 $max-tabs-size: 30%;
 
-$min-visualizer-size: 50%;
+$min-visualizer-size: 40%;
 $max-visualizer-size: 100%;
 
 $btn-size: 4rem;
@@ -136,19 +138,19 @@ $visualizer-height: 100%;
 	}
 
 	&__visualizer-container {
-		height: $visualizer-height;
-		flex: 0 1 100%;
+		flex: 1 1 100%;
 	}
 
 	&__actions {
-		// flex: 1 1 $min-actions-size;
+		flex: 1 1 $min-actions-size;
 	}
 
 	&__tabs {
-		// flex: 1 1 $min-tabs-size;
+		flex: 1 1 $min-tabs-size;
 	}
 
 	&__visualizer {
+		flex: 1 1 $min-visualizer-size;
 		background-color: $bg-color-1;
 	}
 

@@ -7,6 +7,7 @@
 			</div>
 			<div class="synthero-header__actions">
 				<metronome-widget></metronome-widget>
+				<help-widget></help-widget>
 				<settings-button></settings-button>
 
 				<div class="synthero-header__midi">
@@ -25,9 +26,9 @@
 <script setup lang="ts">
 import MidiSelector from "@/components/MIDI/MidiSelector.vue";
 import VsTooltip from "@/components/VsTooltip/VsTooltip.vue";
+import HelpWidget from "../Help/HelpWidget.vue";
 import MetronomeWidget from "../MetronomeWidget/MetronomeWidget.vue";
 import SettingsButton from "../Settings/SettingsButton.vue";
-
 // interface HeaderWidgetWidgetProps {}
 
 // const {...} = defineProps<HeaderWidgetWidgetProps>();

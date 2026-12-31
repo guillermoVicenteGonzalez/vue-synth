@@ -48,7 +48,7 @@
 			<div class="mobile-land-header__tools">
 				<MetronomeWidget></MetronomeWidget>
 				<SettingsButton :dropdown-mode="'centered'"></SettingsButton>
-
+				<help-widget></help-widget>
 				<div class="mobile-land-header__midi">
 					<VsTooltip>
 						<midi-selector></midi-selector>
@@ -66,6 +66,7 @@ import VsTooltip from "@/components/VsTooltip/VsTooltip.vue";
 import WaveAnalyser from "@/components/waves/WaveAnalyser/WaveAnalyser.vue";
 import useSynth from "@/composables/useSynth";
 import { AudioLines, Mail, Sparkles, SquareActivity } from "lucide-vue-next";
+import HelpWidget from "../Help/HelpWidget.vue";
 import MetronomeWidget from "../MetronomeWidget/MetronomeWidget.vue";
 import SettingsButton from "../Settings/SettingsButton.vue";
 
